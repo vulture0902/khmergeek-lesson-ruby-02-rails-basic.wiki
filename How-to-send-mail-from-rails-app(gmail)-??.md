@@ -33,7 +33,7 @@ rails generate mailer NoticeMailer sendmail_confirm
 ```
 
 
-# 3 Then, you can check console.
+# 3 You can check console.
 
 ```
 $ rails c
@@ -42,3 +42,15 @@ NoticeMailer.sendmail_confirm.deliver
 
 Confirm whether mail was sent. If it is strange, the setting is wrong, so check again.
 
+# 4 Send from view 
+
+```
+  def mail_send
+    @mail = NoticeMailer.sendmail_confirm.deliver
+    render :text => 'send finish'
+  end
+```
+
+```
+<%= link_to 'Send Mail', action: "mail_send" %>
+```
