@@ -1,5 +1,5 @@
 
-# a. Set up first.... 
+# 1. Set up first.
 config/environments/development.rb
 
 ```
@@ -15,3 +15,30 @@ config.action_mailer.smtp_settings = {
   :password => 'gmail_password'
 }
 ```
+
+# 2. Automatically generate mailer class.
+
+command
+```
+rails generate mailer NoticeMailer sendmail_confirm
+```
+
+```
+      create  app/mailers/notice_mailer.rb
+      invoke  erb
+      create    app/views/notice_mailer
+      create    app/views/notice_mailer/sendmail_confirm.text.erb
+      invoke  test_unit
+      create    test/functional/notice_mailer_test.rb
+```
+
+
+# 3 Then, you can check console.
+
+```
+$ rails c
+NoticeMailer.sendmail_confirm.deliver
+```
+
+Confirm whether mail was sent. If it is strange, the setting is wrong, so check again.
+
